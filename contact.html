@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Contact Us - PlumbPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "background":"#f7f9fb","surface":"#f7f9fb","surface-bright":"#f7f9fb","surface-dim":"#d8dadc",
+        "surface-container-lowest":"#ffffff","surface-container-low":"#f2f4f6","surface-container":"#eceef0",
+        "surface-container-high":"#e6e8ea","surface-container-highest":"#e0e3e5",
+        "surface-variant":"#e0e3e5","surface-tint":"#515f78",
+        "on-surface":"#191c1e","on-surface-variant":"#44474d","on-background":"#191c1e",
+        "inverse-surface":"#2d3133","inverse-on-surface":"#eff1f3",
+        "primary":"#000000","on-primary":"#ffffff",
+        "primary-container":"#0d1c32","on-primary-container":"#76849f",
+        "primary-fixed":"#d6e3ff","primary-fixed-dim":"#b9c7e4",
+        "on-primary-fixed":"#0d1c32","on-primary-fixed-variant":"#39475f","inverse-primary":"#b9c7e4",
+        "secondary":"#0050cc","on-secondary":"#ffffff",
+        "secondary-container":"#0266ff","on-secondary-container":"#f9f7ff",
+        "secondary-fixed":"#dae1ff","secondary-fixed-dim":"#b3c5ff",
+        "on-secondary-fixed":"#001849","on-secondary-fixed-variant":"#003fa4",
+        "tertiary":"#000000","on-tertiary":"#ffffff",
+        "tertiary-container":"#2f1500","on-tertiary-container":"#c76c00",
+        "tertiary-fixed":"#ffdcc3","tertiary-fixed-dim":"#ffb77d",
+        "on-tertiary-fixed":"#2f1500","on-tertiary-fixed-variant":"#6e3900",
+        "error":"#ba1a1a","on-error":"#ffffff","error-container":"#ffdad6","on-error-container":"#93000a",
+        "outline":"#75777e","outline-variant":"#c5c6cd"
+      },
+      borderRadius: { "DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem" },
+      spacing: { "margin-mobile":"16px","margin-desktop":"80px","base":"8px","section-gap":"120px","gutter":"24px" },
+      fontFamily: {
+        "display-lg":["Inter"],"display-lg-mobile":["Inter"],"headline-md":["Inter"],
+        "headline-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"]
+      },
+      fontSize: {
+        "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+        "display-lg-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],
+        "headline-md":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],
+        "headline-sm":["24px",{lineHeight:"32px",fontWeight:"600"}],
+        "body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],
+        "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],
+        "label-md":["14px",{lineHeight:"20px",letterSpacing:"0.05em",fontWeight:"500"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+
+<!-- Nav -->
+<nav class="sticky top-0 z-50 w-full bg-surface/95 backdrop-blur-md shadow-sm transition-all duration-300" id="top-nav">
+  <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-[1200px] mx-auto">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-secondary icon-fill text-[28px]">water_drop</span>
+      <a class="font-headline-sm text-headline-sm font-bold text-on-surface" href="index.html">PlumbPro</a>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="index.html">Home</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="services.html">Services</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="emergency.html">Emergency</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="about.html">About</a>
+      <a class="font-label-md text-label-md text-secondary border-b-2 border-secondary pb-1" href="contact.html">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a class="hidden md:flex items-center justify-center bg-secondary text-on-secondary px-6 py-2.5 rounded-full font-label-md text-label-md hover:bg-secondary/90 transition-colors" href="contact.html">Book Now</a>
+      <button class="md:hidden text-on-surface" id="mobile-menu-btn">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="hidden md:hidden bg-surface border-t border-surface-variant px-margin-mobile py-4 flex flex-col gap-1" id="mobile-menu">
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="index.html">Home</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="services.html">Services</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="emergency.html">Emergency</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="about.html">About</a>
+    <a class="font-label-md text-label-md text-secondary py-3 border-b border-surface-variant" href="contact.html">Contact</a>
+    <a class="bg-secondary text-on-secondary px-6 py-2.5 rounded-full font-label-md text-label-md text-center mt-3" href="contact.html">Book Now</a>
+  </div>
+</nav>
+
+<main class="flex-grow">
+<!-- Hero -->
+<section class="bg-primary-container text-on-primary-container py-section-gap px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+    <div class="absolute -top-[20%] -right-[10%] w-[50%] h-[100%] bg-secondary rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-[0%] -left-[10%] w-[40%] h-[80%] bg-surface-container rounded-full blur-[100px]"></div>
+  </div>
+  <div class="max-w-[1200px] mx-auto relative z-10 grid md:grid-cols-2 gap-gutter items-center">
+    <div>
+      <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary font-bold mb-6">Get in Touch</h1>
+      <p class="font-body-lg text-body-lg text-on-primary-container mb-10 max-w-lg">
+        Whether you need immediate emergency assistance or want to schedule routine maintenance, our team of licensed professionals is ready to help.
+      </p>
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="bg-secondary/20 p-3 rounded-lg text-secondary">
+            <span class="material-symbols-outlined icon-fill">call</span>
+          </div>
+          <div>
+            <h3 class="font-label-md text-label-md text-on-primary-container mb-1 uppercase tracking-wider">24/7 Emergency Line</h3>
+            <a href="tel:1-800-PLUMB-PRO" class="font-headline-sm text-headline-sm text-on-primary font-bold hover:text-secondary-fixed transition-colors">1-800-PLUMB-PRO</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="bg-surface/10 p-3 rounded-lg text-on-primary">
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+          <div>
+            <h3 class="font-label-md text-label-md text-on-primary-container mb-1 uppercase tracking-wider">Email Us</h3>
+            <p class="font-body-lg text-body-lg text-on-primary">service@plumbpro.com</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="bg-surface/10 p-3 rounded-lg text-on-primary">
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+          <div>
+            <h3 class="font-label-md text-label-md text-on-primary-container mb-1 uppercase tracking-wider">Business Hours</h3>
+            <p class="font-body-md text-body-md text-on-primary">Mon–Fri: 7:00 AM – 6:00 PM<br>Sat–Sun: Emergency Service Only</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Emergency Callout -->
+    <div class="bg-error-container p-8 rounded-xl shadow-lg border border-error/20 relative overflow-hidden mt-10 md:mt-0">
+      <div class="absolute top-0 right-0 p-4 opacity-10">
+        <span class="material-symbols-outlined text-[100px] text-error">warning</span>
+      </div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 bg-error text-on-error px-3 py-1 rounded-full font-label-md text-label-md text-xs font-bold mb-6">
+          <span class="material-symbols-outlined text-sm">e911_emergency</span>
+          EMERGENCY AVAILABLE
+        </div>
+        <h2 class="font-headline-md text-headline-md text-on-error-container font-bold mb-4">Experiencing a Plumbing Emergency?</h2>
+        <p class="font-body-md text-body-md text-on-error-container/80 mb-8">
+          Burst pipe? Major leak? Loss of hot water? Don't wait. Our rapid-response team is available 24/7 in your area.
+        </p>
+        <a href="emergency.html" class="w-full bg-error text-on-error py-4 rounded-lg font-headline-sm text-headline-sm font-bold flex justify-center items-center gap-2 hover:opacity-90 hover:-translate-y-1 transition-all duration-300 shadow-md">
+          <span class="material-symbols-outlined">phone_in_talk</span>
+          View Emergency Services
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-bold mb-4">Request a Service Quote</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Fill out the form below and one of our specialists will get back to you within 24 hours.
+      </p>
+    </div>
+    <div class="grid lg:grid-cols-5 gap-12 bg-surface-container-lowest rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-outline-variant/30 overflow-hidden">
+      <!-- Form -->
+      <div class="lg:col-span-3 p-8 md:p-12">
+        <form class="space-y-8" onsubmit="handleSubmit(event)">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2" for="first-name">First Name</label>
+              <input class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="first-name" placeholder="John" type="text" required>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2" for="last-name">Last Name</label>
+              <input class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="last-name" placeholder="Doe" type="text" required>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2" for="email">Email Address</label>
+              <input class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="email" placeholder="john@example.com" type="email" required>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2" for="phone">Phone Number</label>
+              <input class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="phone" placeholder="(555) 123-4567" type="tel">
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-2" for="address">Service Address</label>
+            <input class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="address" placeholder="123 Main St, City, State, ZIP" type="text">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-2" for="service-type">Type of Service Needed</label>
+            <div class="relative">
+              <select class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface appearance-none focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="service-type">
+                <option disabled selected value="">Select a service category</option>
+                <option value="leak">Leak Detection &amp; Repair</option>
+                <option value="drain">Drain Cleaning</option>
+                <option value="water-heater">Water Heater Installation/Repair</option>
+                <option value="fixture">Fixture Replacement</option>
+                <option value="commercial">Commercial Plumbing</option>
+                <option value="emergency">Emergency Service</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+                <span class="material-symbols-outlined">expand_more</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-2">Urgency Level</label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="cursor-pointer">
+                <input class="peer sr-only" name="urgency" type="radio" value="low">
+                <div class="text-center px-4 py-3 rounded-lg border-[1.5px] border-outline-variant peer-checked:border-secondary peer-checked:bg-secondary/5 peer-checked:text-secondary font-label-md text-label-md text-on-surface-variant transition-all">Routine (Flexible)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input class="peer sr-only" name="urgency" type="radio" value="medium">
+                <div class="text-center px-4 py-3 rounded-lg border-[1.5px] border-outline-variant peer-checked:border-secondary peer-checked:bg-secondary/5 peer-checked:text-secondary font-label-md text-label-md text-on-surface-variant transition-all">Soon (Within 48hrs)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input class="peer sr-only" name="urgency" type="radio" value="high">
+                <div class="text-center px-4 py-3 rounded-lg border-[1.5px] border-error peer-checked:border-error peer-checked:bg-error/10 peer-checked:text-error font-label-md text-label-md text-error transition-all">Urgent (ASAP)</div>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-2" for="details">Additional Details</label>
+            <textarea class="w-full bg-surface-container-low border-[1.5px] border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors resize-none" id="details" placeholder="Please describe the issue in as much detail as possible..." rows="4"></textarea>
+          </div>
+          <button class="w-full md:w-auto bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-label-md text-label-md font-bold hover:bg-secondary hover:text-on-secondary hover:-translate-y-1 transition-all duration-300 shadow-md" type="submit">
+            Submit Service Request
+          </button>
+          <div id="form-success" class="hidden bg-secondary/10 border border-secondary text-secondary px-4 py-3 rounded-lg font-body-md">
+            Thank you! We'll be in touch within 24 hours.
+          </div>
+        </form>
+      </div>
+      <!-- Service Area Info -->
+      <div class="lg:col-span-2 bg-surface-container-low border-l border-outline-variant/30 flex flex-col">
+        <div class="p-8">
+          <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-6">Service Area</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            We proudly serve the greater metropolitan area and surrounding suburbs.
+          </p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center gap-3 text-on-surface font-body-md text-body-md">
+              <span class="material-symbols-outlined text-secondary icon-fill">check_circle</span>
+              Downtown &amp; Commercial District
+            </li>
+            <li class="flex items-center gap-3 text-on-surface font-body-md text-body-md">
+              <span class="material-symbols-outlined text-secondary icon-fill">check_circle</span>
+              Northside Residential
+            </li>
+            <li class="flex items-center gap-3 text-on-surface font-body-md text-body-md">
+              <span class="material-symbols-outlined text-secondary icon-fill">check_circle</span>
+              West End Industrial Park
+            </li>
+            <li class="flex items-center gap-3 text-on-surface font-body-md text-body-md">
+              <span class="material-symbols-outlined text-secondary icon-fill">check_circle</span>
+              South Suburban Areas
+            </li>
+          </ul>
+          <div class="p-4 bg-secondary-fixed/30 rounded-lg border border-secondary-fixed flex items-start gap-3">
+            <span class="material-symbols-outlined text-secondary icon-fill mt-0.5">info</span>
+            <p class="font-body-md text-sm text-on-surface-variant">Don't see your area? Give us a call — we often accommodate requests outside our standard zones.</p>
+          </div>
+        </div>
+        <div class="flex-grow min-h-[240px] relative bg-surface-container flex items-center justify-center">
+          <div class="text-center p-8">
+            <span class="material-symbols-outlined text-[64px] text-outline/30 block mb-4">map</span>
+            <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Greater Metro Area</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full bg-primary-container text-on-primary-container font-body-md text-body-md py-section-gap">
+  <div class="mx-auto px-margin-mobile md:px-margin-desktop max-w-[1200px]">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined icon-fill text-[28px]">water_drop</span>
+          <span class="font-headline-sm font-black">PlumbPro</span>
+        </div>
+        <p class="opacity-80">Precision plumbing solutions for your home and business.</p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Services</h4>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="emergency.html">Emergency Service</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="services.html">Commercial</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="services.html">Residential</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Company</h4>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="about.html">About Us</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="contact.html">Contact</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Contact</h4>
+        <div class="flex items-center gap-2 opacity-80"><span class="material-symbols-outlined text-[18px]">phone</span><span>1-800-PLUMB-PRO</span></div>
+        <div class="flex items-center gap-2 opacity-80"><span class="material-symbols-outlined text-[18px]">mail</span><span>service@plumbpro.com</span></div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-on-primary-container/20 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-label-md opacity-80">© 2024 PlumbPro Technical Services. All rights reserved. Licensed &amp; Insured.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('top-nav');
+  if (nav) {
+    if (window.scrollY > 10) { nav.classList.add('shadow-md'); nav.classList.remove('shadow-sm'); }
+    else { nav.classList.remove('shadow-md'); nav.classList.add('shadow-sm'); }
+  }
+});
+const btn = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+if (btn && menu) { btn.addEventListener('click', () => menu.classList.toggle('hidden')); }
+
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('form-success').classList.remove('hidden');
+  e.target.querySelector('button[type="submit"]').disabled = true;
+}
+</script>
+</body>
+</html>

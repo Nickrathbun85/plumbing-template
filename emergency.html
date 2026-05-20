@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Emergency Plumbing - PlumbPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "background":"#f7f9fb","surface":"#f7f9fb","surface-bright":"#f7f9fb","surface-dim":"#d8dadc",
+        "surface-container-lowest":"#ffffff","surface-container-low":"#f2f4f6","surface-container":"#eceef0",
+        "surface-container-high":"#e6e8ea","surface-container-highest":"#e0e3e5",
+        "surface-variant":"#e0e3e5","surface-tint":"#515f78",
+        "on-surface":"#191c1e","on-surface-variant":"#44474d","on-background":"#191c1e",
+        "inverse-surface":"#2d3133","inverse-on-surface":"#eff1f3",
+        "primary":"#000000","on-primary":"#ffffff",
+        "primary-container":"#0d1c32","on-primary-container":"#76849f",
+        "primary-fixed":"#d6e3ff","primary-fixed-dim":"#b9c7e4",
+        "on-primary-fixed":"#0d1c32","on-primary-fixed-variant":"#39475f","inverse-primary":"#b9c7e4",
+        "secondary":"#0050cc","on-secondary":"#ffffff",
+        "secondary-container":"#0266ff","on-secondary-container":"#f9f7ff",
+        "secondary-fixed":"#dae1ff","secondary-fixed-dim":"#b3c5ff",
+        "on-secondary-fixed":"#001849","on-secondary-fixed-variant":"#003fa4",
+        "tertiary":"#000000","on-tertiary":"#ffffff",
+        "tertiary-container":"#2f1500","on-tertiary-container":"#c76c00",
+        "tertiary-fixed":"#ffdcc3","tertiary-fixed-dim":"#ffb77d",
+        "on-tertiary-fixed":"#2f1500","on-tertiary-fixed-variant":"#6e3900",
+        "error":"#ba1a1a","on-error":"#ffffff","error-container":"#ffdad6","on-error-container":"#93000a",
+        "outline":"#75777e","outline-variant":"#c5c6cd"
+      },
+      borderRadius: { "DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem" },
+      spacing: { "margin-mobile":"16px","margin-desktop":"80px","base":"8px","section-gap":"120px","gutter":"24px" },
+      fontFamily: {
+        "display-lg":["Inter"],"display-lg-mobile":["Inter"],"headline-md":["Inter"],
+        "headline-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"]
+      },
+      fontSize: {
+        "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+        "display-lg-mobile":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],
+        "headline-md":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],
+        "headline-sm":["24px",{lineHeight:"32px",fontWeight:"600"}],
+        "body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],
+        "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],
+        "label-md":["14px",{lineHeight:"20px",letterSpacing:"0.05em",fontWeight:"500"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+
+<!-- Nav -->
+<nav class="sticky top-0 z-50 w-full bg-surface/95 backdrop-blur-md shadow-sm transition-all duration-300" id="top-nav">
+  <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-[1200px] mx-auto">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-secondary icon-fill text-[28px]">water_drop</span>
+      <a class="font-headline-sm text-headline-sm font-bold text-on-surface" href="index.html">PlumbPro</a>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="index.html">Home</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="services.html">Services</a>
+      <a class="font-label-md text-label-md text-secondary border-b-2 border-secondary pb-1" href="emergency.html">Emergency</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="about.html">About</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="contact.html">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a class="hidden md:flex items-center justify-center bg-error text-on-error px-6 py-2.5 rounded-full font-label-md text-label-md hover:bg-error/90 transition-colors gap-2" href="tel:1-800-PLUMB-PRO">
+        <span class="material-symbols-outlined text-[18px]">call</span>
+        Call Now
+      </a>
+      <button class="md:hidden text-on-surface" id="mobile-menu-btn">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="hidden md:hidden bg-surface border-t border-surface-variant px-margin-mobile py-4 flex flex-col gap-1" id="mobile-menu">
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="index.html">Home</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="services.html">Services</a>
+    <a class="font-label-md text-label-md text-secondary py-3 border-b border-surface-variant" href="emergency.html">Emergency</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="about.html">About</a>
+    <a class="font-label-md text-label-md text-on-surface py-3 border-b border-surface-variant" href="contact.html">Contact</a>
+    <a class="bg-error text-on-error px-6 py-2.5 rounded-full font-label-md text-label-md text-center mt-3 flex items-center justify-center gap-2" href="tel:1-800-PLUMB-PRO">
+      <span class="material-symbols-outlined text-[18px]">call</span> Call Now
+    </a>
+  </div>
+</nav>
+
+<!-- Urgent Hero -->
+<section class="relative bg-surface-container-low py-16 md:py-24 border-b border-outline-variant/30">
+  <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-gutter items-center">
+    <div class="flex flex-col items-start gap-6 z-10">
+      <div class="inline-flex items-center gap-2 bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-md text-label-md">
+        <span class="material-symbols-outlined text-[18px] icon-fill">emergency</span>
+        24/7 EMERGENCY SERVICE
+      </div>
+      <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+        Rapid Response for <span class="text-error">Emergency</span> Plumbing
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+        Burst pipes, severe flooding, or major sewer backups? Our licensed experts are standing by. We dispatch immediately to protect your home and restore your peace of mind.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
+        <a class="inline-flex items-center justify-center gap-2 bg-error text-on-error px-8 py-4 rounded-lg font-headline-sm text-headline-sm shadow-[0_4px_14px_0_rgba(186,26,26,0.39)] hover:shadow-[0_6px_20px_rgba(186,26,26,0.23)] hover:-translate-y-0.5 transition-all duration-200" href="tel:1-800-PLUMB-PRO">
+          <span class="material-symbols-outlined">call</span>
+          1-800-PLUMB-PRO
+        </a>
+        <a class="inline-flex items-center justify-center px-8 py-4 rounded-lg border-2 border-primary text-primary font-label-md text-label-md hover:bg-surface-container transition-colors duration-200" href="contact.html">
+          Request Online
+        </a>
+      </div>
+      <div class="flex items-center gap-4 mt-6 text-on-surface-variant font-label-md text-label-md">
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary">check_circle</span> Licensed</div>
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary">check_circle</span> Insured</div>
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary">check_circle</span> Upfront Pricing</div>
+      </div>
+    </div>
+    <div class="relative h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-lg mt-8 md:mt-0 group">
+      <img alt="Professional plumber responding to an emergency." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ADBb0ugSQkUZNA77lme7hNBZ1DTtE9vRHJtfOD19pBc3A2qQBRlr5_iFV5jGu88HRXjvLdaVLMDduz9Axq3ijSk_edO0lfLxJ-PtmLhHD2H9i8yKhGLQkPdXNXUAOy71FgNILAGiFYzKVB9y1CRQMGQ2JspjV8GlNcC2NpkNi4dmMLkZwWLX4tVrlJjQ5YoYNCO58ZHeg6FYfw94vqU-RcFTAViuNHX14Uko5hLlSA1DJ5B-FKkPRL5rH95_ExVL">
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Common Emergencies -->
+<section class="py-section-gap bg-background">
+  <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="text-center mb-16">
+      <h2 class="font-headline-md text-headline-md text-on-surface mb-4">We Handle All Critical Emergencies</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Don't wait. Minor leaks can become major structural damage in hours. If you see any of these signs, call immediately.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+        <div class="w-12 h-12 rounded-lg bg-error-container/30 flex items-center justify-center text-error">
+          <span class="material-symbols-outlined text-[28px]">water_damage</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">Burst Pipes</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant flex-grow">Sudden drop in water pressure or visible flooding? Shut off your main valve and call us immediately.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+        <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-[28px]">plumbing</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">Sewer Backups</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant flex-grow">Foul odors or multiple slow drains indicate a main line blockage requiring immediate hydro-jetting.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+        <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-[28px]">bathroom</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">Overflowing Toilets</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant flex-grow">A serious hygiene risk. We clear stubborn clogs and repair faulty internal mechanisms quickly.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+        <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-[28px]">heat_pump</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface">Water Heater Failure</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant flex-grow">No hot water or a leaking tank? We provide rapid repair or emergency replacement services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Response Process -->
+<section class="py-section-gap bg-surface-container-low border-y border-outline-variant/30">
+  <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Our Emergency Protocol</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">A streamlined, transparent process to get your life back to normal as fast as possible.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+      <div class="hidden md:block absolute top-8 left-[16%] right-[16%] h-0.5 bg-outline-variant/40 z-0"></div>
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-headline-md text-headline-md shadow-md mb-6 ring-4 ring-surface-container-low">1</div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Immediate Dispatch</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Call our 24/7 hotline. A live operator assesses the situation and dispatches the nearest available technician.</p>
+      </div>
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-headline-md text-headline-md shadow-sm mb-6 ring-4 ring-surface-container-low">2</div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Rapid Assessment</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">We arrive fully equipped, diagnose the core issue, and provide a clear, upfront price before work begins.</p>
+      </div>
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-headline-md text-headline-md shadow-sm mb-6 ring-4 ring-surface-container-low">3</div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Expert Resolution</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">We repair the problem cleanly and professionally, ensuring your system is watertight and fully functional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guarantee Section -->
+<section class="py-section-gap bg-primary-container text-on-primary-container">
+  <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="font-headline-md text-headline-md text-on-primary mb-6">The PlumbPro Guarantee</h2>
+      <p class="font-body-lg text-body-lg mb-8 opacity-90">When disaster strikes, you need certainty. We don't exploit emergencies. We deliver precision, reliability, and honest pricing when you need it most.</p>
+      <ul class="flex flex-col gap-6">
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary-fixed-dim icon-fill">verified</span>
+          <div>
+            <span class="block font-headline-sm text-headline-sm text-on-primary mb-1">Fully Licensed &amp; Insured</span>
+            <span class="font-body-md text-body-md opacity-80">Our technicians undergo rigorous training and background checks.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary-fixed-dim icon-fill">payments</span>
+          <div>
+            <span class="block font-headline-sm text-headline-sm text-on-primary mb-1">No Hidden Emergency Fees</span>
+            <span class="font-body-md text-body-md opacity-80">We quote the job upfront. The price you agree to is the price you pay.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary-fixed-dim icon-fill">handshake</span>
+          <div>
+            <span class="block font-headline-sm text-headline-sm text-on-primary mb-1">Workmanship Warranty</span>
+            <span class="font-body-md text-body-md opacity-80">We stand behind our emergency repairs with a full satisfaction guarantee.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="relative h-full min-h-[400px] rounded-xl bg-gradient-to-br from-primary to-primary-container border border-surface-tint/20 flex items-center justify-center p-8 overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+      <div class="relative z-10 w-full max-w-sm">
+        <div class="bg-surface/10 backdrop-blur-sm border border-surface/20 rounded-lg p-6 text-center">
+          <span class="material-symbols-outlined text-[64px] text-secondary-fixed-dim mb-4 block mx-auto icon-fill">support_agent</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-primary mb-2">Need Immediate Help?</h3>
+          <p class="font-body-md text-body-md text-on-primary-container mb-6">Our dispatch center is online 24/7.</p>
+          <a class="inline-flex items-center justify-center gap-2 bg-error text-on-error px-6 py-3 rounded-lg font-label-md text-label-md w-full hover:bg-error/90 transition-colors" href="tel:1-800-PLUMB-PRO">
+            <span class="material-symbols-outlined text-[18px]">call</span>
+            Call 1-800-PLUMB-PRO
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full bg-primary-container text-on-primary-container font-body-md text-body-md py-section-gap border-t border-on-primary-container/20">
+  <div class="mx-auto px-margin-mobile md:px-margin-desktop max-w-[1200px]">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined icon-fill text-[28px]">water_drop</span>
+          <span class="font-headline-sm font-black">PlumbPro</span>
+        </div>
+        <p class="opacity-80">Precision plumbing solutions for your home and business.</p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Services</h4>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="emergency.html">Emergency Service</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="services.html">Commercial</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="services.html">Residential</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Company</h4>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="about.html">About Us</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="contact.html">Contact</a>
+        <a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-label-md font-bold uppercase tracking-wider mb-2">Contact</h4>
+        <div class="flex items-center gap-2 opacity-80"><span class="material-symbols-outlined text-[18px]">phone</span><span>1-800-PLUMB-PRO</span></div>
+        <div class="flex items-center gap-2 opacity-80"><span class="material-symbols-outlined text-[18px]">mail</span><span>service@plumbpro.com</span></div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-on-primary-container/20 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-label-md opacity-80">© 2024 PlumbPro Technical Services. All rights reserved. Licensed &amp; Insured.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('top-nav');
+  if (nav) {
+    if (window.scrollY > 10) { nav.classList.add('shadow-md'); nav.classList.remove('shadow-sm'); }
+    else { nav.classList.remove('shadow-md'); nav.classList.add('shadow-sm'); }
+  }
+});
+const btn = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+if (btn && menu) { btn.addEventListener('click', () => menu.classList.toggle('hidden')); }
+</script>
+</body>
+</html>
